@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALBINOMAS · take the christmas pill</title>
+<meta name="description" content="ALBINOMAS on Solana. Take the christmas pill. Dev locked, DEX paid.">
+<meta name="theme-color" content="#f6f3ec">
+<meta property="og:title" content="ALBINOMAS · take the christmas pill">
+<meta property="og:description" content="Dev locked. DEX paid. Albinos hold.">
+<meta property="og:image" content="https://continad.github.io/albinomas-site/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Sans:opsz,wght@9..40,500;9..40,700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f6f3ec; --snow: #ffffff; --ink: #161210; --ink-2: #4a423c;
+  --red: #d42a2c; --red-d: #9e1517; --green: #1e7a3c; --sky: #9fcdee; --skin: #e9dcc7;
+  --line: 3px solid var(--ink); --pop: 6px 6px 0 var(--ink);
+  --display: 'Caprasimo', Georgia, serif; --text: 'DM Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 500 17px/1.5 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+.wrap { width: min(1280px, 100% - 48px); margin-inline: auto; }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 26px; border: var(--line); border-radius: 999px; background: var(--snow); font: 700 17px/1 var(--text); box-shadow: 4px 4px 0 var(--ink); transition: transform .12s, box-shadow .12s; white-space: nowrap; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn.red { background: var(--red); color: #fff; }
+.btn svg { width: 18px; height: 18px; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 400 24px/1 var(--display); }
+.brand img { width: 42px; height: 42px; border-radius: 50%; border: var(--line); }
+.nav nav { display: flex; gap: 24px; margin-left: auto; font-weight: 700; font-size: 15px; }
+.nav nav a:hover { color: var(--red); }
+.nav .btn { height: 44px; padding: 0 18px; font-size: 15px; }
+.mc { font: 700 13px/1 var(--mono); padding: 8px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--snow); white-space: nowrap; }
+.mc i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 6px; vertical-align: 1px; animation: blink 1.6s infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+
+/* hero */
+.hero { position: relative; padding-top: clamp(28px, 3.4vw, 48px); }
+.word { font: 400 200px/1.02 var(--display); letter-spacing: -.01em; white-space: nowrap; text-align: center; color: var(--ink); }
+.word span { display: inline-block; }
+.hero-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; margin: clamp(18px, 2.4vw, 30px) 0 clamp(22px, 3vw, 40px); }
+.tag { font: 400 clamp(24px, 2.4vw, 34px)/1.05 var(--display); }
+.tag em { font-style: normal; color: var(--red); }
+.ctas { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* the pill */
+.pill { position: relative; display: flex; align-items: stretch; height: 76px; border: var(--line); border-radius: 999px; overflow: hidden; box-shadow: var(--pop); background: var(--snow); transition: transform .15s, box-shadow .15s; }
+.pill:hover { transform: translate(-2px, -2px) rotate(-1.5deg); box-shadow: 8px 8px 0 var(--ink); }
+.pill:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+.pill .l { display: grid; place-items: center; padding: 0 22px 0 28px; background: repeating-linear-gradient(-55deg, var(--red) 0 14px, #e8494b 14px 28px); color: #fff; font: 400 22px/1 var(--display); border-right: var(--line); text-shadow: 2px 2px 0 var(--red-d); }
+.pill .r { display: flex; flex-direction: column; justify-content: center; padding: 0 30px 0 20px; text-align: left; }
+.pill .r small { font: 700 11px/1 var(--mono); letter-spacing: .08em; color: var(--ink-2); }
+.pill .r b { font: 700 18px/1.2 var(--mono); }
+.pill .shine { position: absolute; top: 9px; left: 24px; right: 40%; height: 9px; border-radius: 9px; background: rgba(255, 255, 255, .45); pointer-events: none; }
+.pill.done .r small { color: var(--green); }
+
+.pano { position: relative; border-top: var(--line); border-bottom: var(--line); background: var(--sky); overflow: hidden; }
+.pano img { width: 100%; height: auto; min-height: 320px; object-fit: cover; object-position: 72% 50%; }
+.pano .bubble { position: absolute; right: clamp(220px, 27%, 420px); top: clamp(16px, 4%, 50px); background: var(--snow); border: var(--line); border-radius: 28px; padding: 12px 20px; font: 400 clamp(20px, 2.2vw, 32px)/1 var(--display); box-shadow: 4px 4px 0 var(--ink); transform: rotate(-4deg); }
+.pano .bubble::after { content: ''; position: absolute; right: -14px; bottom: 6px; width: 26px; height: 22px; background: var(--snow); border-right: var(--line); border-bottom: var(--line); transform: skew(30deg) rotate(-10deg); }
+
+/* marquee */
+.marq { background: var(--red); color: #fff; border-bottom: var(--line); overflow: hidden; }
+.marq div { display: flex; gap: 40px; width: max-content; padding: 16px 0; font: 400 clamp(24px, 2.6vw, 36px)/1 var(--display); animation: marq 26s linear infinite; text-shadow: 2px 2px 0 var(--red-d); }
+.marq span::after { content: '✱'; margin-left: 40px; color: #ffd9d9; }
+@keyframes marq { to { transform: translateX(-50%); } }
+
+/* sections */
+section { position: relative; }
+.kick { display: inline-block; font: 700 13px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 7px 10px; transform: rotate(-2deg); margin-bottom: 16px; }
+h2 { font: 400 clamp(44px, 6vw, 92px)/.92 var(--display); letter-spacing: -.01em; }
+
+/* Rx */
+.rx-sec { background: var(--green); border-bottom: var(--line); padding: clamp(70px, 9vw, 130px) 0; overflow: hidden; }
+.rx-sec::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 46px, rgba(0, 0, 0, .07) 46px 92px), repeating-linear-gradient(0deg, transparent 0 46px, rgba(212, 42, 44, .22) 46px 92px); }
+.rx-grid { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: 40px; align-items: center; }
+.rx-copy h2 { color: var(--snow); text-shadow: 4px 4px 0 var(--ink); }
+.rx-sec { padding-bottom: clamp(200px, 20vw, 300px); }
+.rx-grid { align-items: start; }
+.rx-copy p { color: #e5f3e8; max-width: 26em; margin-top: 18px; font-size: 19px; }
+.rx-copy .kick { background: var(--snow); color: var(--ink); }
+.label { position: relative; background: var(--snow); border: var(--line); border-radius: 14px; box-shadow: 10px 10px 0 var(--ink); transform: rotate(1.6deg); font-family: var(--mono); overflow: hidden; }
+.label-top { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; background: var(--red); color: #fff; border-bottom: var(--line); }
+.label-top b { font: 400 30px/1 var(--display); }
+.label-top span { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-align: right; }
+.label-body { padding: 22px 24px 18px; font-size: 14px; }
+.lrow { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 7px 0; border-bottom: 2px dashed #d8d0c4; }
+.lrow dt { color: var(--ink-2); font-weight: 500; }
+.lrow dd { font-weight: 700; }
+.lrow dd.big { font: 400 24px/1.1 var(--display); }
+.steps { margin: 14px 0 4px; padding-left: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 6px; padding: 5px 0; font-weight: 500; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 700; }
+.warn { margin-top: 14px; padding: 12px 14px; border: 2px solid var(--ink); background: #fff7d6; font-size: 12.5px; }
+.warn b { display: block; letter-spacing: .1em; margin-bottom: 4px; }
+.barcode { display: flex; align-items: end; gap: 14px; padding: 14px 24px 18px; border-top: var(--line); }
+.barcode svg { height: 56px; flex: 1; min-width: 0; }
+.barcode small { font-size: 11px; color: var(--ink-2); word-break: break-all; max-width: 180px; }
+.rx-albino { position: absolute; left: max(16px, calc(50% - 640px)); bottom: -4px; width: clamp(220px, 22vw, 320px); transform: rotate(3deg); transform-origin: bottom; filter: drop-shadow(6px 6px 0 var(--ink)); pointer-events: none; z-index: 2; }
+
+/* chart */
+.chart-sec { padding: clamp(70px, 9vw, 120px) 0; border-bottom: var(--line); }
+.chart-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 30px; }
+.stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.stat { border: var(--line); border-radius: 16px; background: var(--snow); padding: 12px 18px; box-shadow: 4px 4px 0 var(--ink); min-width: 140px; }
+.stat small { display: block; font: 700 11px/1 var(--mono); letter-spacing: .1em; color: var(--ink-2); text-transform: uppercase; }
+.stat b { font: 400 30px/1.1 var(--display); }
+.stat b.up { color: var(--green); } .stat b.down { color: var(--red); }
+.frame { border: var(--line); border-radius: 20px; overflow: hidden; box-shadow: 10px 10px 0 var(--ink); background: var(--snow); }
+.frame iframe { display: block; width: 100%; height: min(620px, 70vh); border: 0; }
+
+/* gallery */
+.gal-sec { padding: clamp(70px, 9vw, 120px) 0 clamp(90px, 10vw, 140px); background: var(--sky); border-bottom: var(--line); overflow: hidden; }
+.gal-sec::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: var(--snow); border-top: var(--line); border-radius: 50% 50% 0 0 / 60px 60px 0 0; }
+.gal-sec h2 { color: var(--snow); text-shadow: 4px 4px 0 var(--ink); }
+.panels { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); margin-top: 44px; }
+.panel { background: var(--snow); border: var(--line); padding: 12px 12px 0; box-shadow: 8px 8px 0 var(--ink); transition: transform .2s; }
+.panel:nth-child(1) { transform: rotate(-2.5deg); } .panel:nth-child(2) { transform: rotate(1.5deg) translateY(30px); } .panel:nth-child(3) { transform: rotate(-1deg); }
+.panel:hover { transform: rotate(0) scale(1.02); }
+.panel img { width: 100%; aspect-ratio: 1; object-fit: cover; border: var(--line); }
+.panel p { font: 400 22px/1.1 var(--display); padding: 14px 4px 16px; }
+.panel p small { display: block; font: 500 12px/1.4 var(--mono); color: var(--ink-2); margin-top: 4px; }
+
+/* foot */
+.foot { padding: clamp(70px, 9vw, 110px) 0 40px; background: var(--snow); text-align: center; overflow: hidden; }
+.foot h2 { font-size: clamp(54px, 9vw, 150px); }
+.foot h2 em { font-style: normal; color: var(--red); }
+.foot .pill { margin: 34px auto 0; width: max-content; max-width: 100%; }
+.foot .links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.foot .albino { width: 220px; margin: 50px auto -40px; filter: drop-shadow(6px 6px 0 var(--ink)); }
+.fine { max-width: 60em; margin: 60px auto 0; font-size: 13px; color: var(--ink-2); border-top: 2px dashed #d8d0c4; padding-top: 22px; }
+
+.toast { position: fixed; z-index: 60; left: 50%; bottom: 28px; transform: translate(-50%, 180%); visibility: hidden; background: var(--ink); color: var(--paper); border-radius: 999px; padding: 14px 24px; font-weight: 700; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), visibility 0s .35s; }
+.toast.on { transform: translate(-50%, 0); visibility: visible; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); }
+
+@media (max-width: 1000px) {
+  .hero-row { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .ctas { justify-content: center; }
+  .rx-grid { grid-template-columns: 1fr; }
+  .rx-albino { left: 50%; transform: translateX(-50%) rotate(3deg); width: 230px; }
+  .rx-sec { padding-bottom: 250px; }
+  .nav nav { display: none; }
+  .nav .mc { margin-left: auto; }
+}
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 32px); }
+  .panels { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+  .panel:nth-child(2) { transform: rotate(1.5deg); }
+  .pano img { min-height: 260px; object-position: 94% 50%; }
+  .barcode small { display: none; }
+  .pano .bubble { right: 46%; font-size: 18px; top: 14px; }
+  .lrow { grid-template-columns: 92px 1fr; }
+  .label { transform: none; box-shadow: 6px 6px 0 var(--ink); }
+  .pill { height: 66px; } .pill .l { font-size: 18px; padding: 0 16px 0 20px; } .pill .r { padding: 0 20px 0 14px; } .pill .r b { font-size: 15px; }
+  .btn { height: 50px; padding: 0 20px; font-size: 16px; }
+  .brand span { display: none; }
+  .nav .btn { padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.webp" alt="" width="42" height="42"><span>ALBINOMAS</span></a>
+    <nav aria-label="Sections"><a href="#rx">The pill</a><a href="#chart">Chart</a><a href="#season">Season</a></nav>
+    <span class="mc" id="mcNav"><i></i>MC —</span>
+    <a class="btn red" href="https://pump.fun/coin/FgQTDm1BcDRcbF2CCRyoKeuXbFas9qnkhTFmCEFjpump" target="_blank" rel="noopener">Buy</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="word" id="word" aria-label="ALBINOMAS"><span>ALBINOMAS</span></h1>
+      <div class="hero-row">
+        <p class="tag">Take the<br><em>christmas pill.</em></p>
+        <button class="pill" type="button" data-ca aria-label="Copy the contract address">
+          <span class="shine"></span>
+          <span class="l">CA</span>
+          <span class="r"><small>TAP TO TAKE IT</small><b>FgQTDm…FjpUMP</b></span>
+        </button>
+        <div class="ctas">
+          <a class="btn" href="https://dexscreener.com/solana/FgQTDm1BcDRcbF2CCRyoKeuXbFas9qnkhTFmCEFjpump" target="_blank" rel="noopener">Chart</a>
+          <a class="btn" href="https://x.com/albinomaspf" target="_blank" rel="noopener" aria-label="ALBINOMAS on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-7-6.2 7H1.4l8.1-9.3L1 2h7l4.9 6.4L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg>@albinomaspf</a>
+        </div>
+      </div>
+    </div>
+    <div class="pano">
+      <img src="assets/village.webp" alt="ALBINOMAS relaxing in a deck chair in a snowy village while elves wrap presents" width="1500" height="500">
+      <div class="bubble">what a WHITE christmas</div>
+    </div>
+  </section>
+
+  <div class="marq" aria-label="Dev locked. DEX paid. Albinos hold. White christmas.">
+    <div aria-hidden="true"><span>DEV LOCKED</span><span>DEX PAID</span><span>ALBINOS HOLD</span><span>WHITE CHRISTMAS</span><span>SEASON STARTS NOW</span><span>DEV LOCKED</span><span>DEX PAID</span><span>ALBINOS HOLD</span><span>WHITE CHRISTMAS</span><span>SEASON STARTS NOW</span></div>
+  </div>
+
+  <section class="rx-sec" id="rx">
+    <div class="wrap rx-grid">
+      <div class="rx-copy">
+        <span class="kick">Prescription</span>
+        <h2>one pill.<br>until the 25th.</h2>
+        <p>No red pill, no blue pill. The christmas pill is white, it lives on Solana, and the only side effect is a very white Christmas.</p>
+      </div>
+      <div class="label">
+        <div class="label-top"><b>Rx ALBINOMAS</b><span>NORTH POLE PHARMACY<br>SOLANA · PUMP.FUN</span></div>
+        <dl class="label-body">
+          <div class="lrow"><dt>Patient</dt><dd>You</dd></div>
+          <div class="lrow"><dt>Dosage</dt><dd class="big">Hold until Dec 25</dd></div>
+          <div class="lrow"><dt>Dev tokens</dt><dd>Locked on Streamflow</dd></div>
+          <div class="lrow"><dt>DEX</dt><dd>Paid</dd></div>
+          <ol class="steps" aria-label="How to buy">
+            <li>Get Phantom or any Solana wallet.</li>
+            <li>Fund it with SOL.</li>
+            <li>Copy the CA below and paste it on pump.fun.</li>
+            <li>Swap. Sit in the deck chair. Hold.</li>
+          </ol>
+          <div class="warn"><b>MAY CAUSE</b>uncontrollable ho ho ho, a toothpick that won't leave your mouth, smiling like this guy, seeing everything white.</div>
+        </dl>
+        <button class="barcode" type="button" data-ca aria-label="Copy the contract address"><svg id="bars" aria-hidden="true" preserveAspectRatio="none"></svg><small>FgQTDm1BcDRcbF2CCRyoKeuXbFas9qnkhTFmCEFjpump</small></button>
+      </div>
+    </div>
+    <img class="rx-albino" src="assets/albino.webp" alt="" width="681" height="791" loading="lazy">
+  </section>
+
+  <section class="chart-sec" id="chart">
+    <div class="wrap">
+      <div class="chart-head">
+        <div><span class="kick">Live</span><h2>the chart.</h2></div>
+        <div class="stats">
+          <div class="stat"><small>Market cap</small><b id="sMc">—</b></div>
+          <div class="stat"><small>24h volume</small><b id="sVol">—</b></div>
+          <div class="stat"><small>24h</small><b id="sCh">—</b></div>
+        </div>
+      </div>
+      <div class="frame"><iframe id="dex" title="ALBINOMAS live chart on DexScreener" src="https://dexscreener.com/solana/FgQTDm1BcDRcbF2CCRyoKeuXbFas9qnkhTFmCEFjpump?embed=1&amp;loadChartSettings=0&amp;trades=0&amp;tabs=0&amp;info=0&amp;chartLeftToolbar=0&amp;chartTheme=light&amp;theme=light&amp;chartStyle=1&amp;chartType=usd&amp;interval=5"></iframe></div>
+    </div>
+  </section>
+
+  <section class="gal-sec" id="season">
+    <div class="wrap">
+      <span class="kick">@albinomaspf</span>
+      <h2>ALBINOMAS<br>season starts now.</h2>
+      <div class="panels">
+        <figure class="panel"><img src="assets/im-back.webp" alt="ALBINOMAS in a deck chair saying I'm back" width="627" height="622" loading="lazy"><p>I'm back.<small>the comeback nobody asked for</small></p></figure>
+        <figure class="panel"><img src="assets/santa-suit.webp" alt="ALBINOMAS in a Santa suit looking over a snowy village" width="613" height="607" loading="lazy"><p>Season starts now.<small>suit on, village below</small></p></figure>
+        <figure class="panel"><img src="assets/logo.webp" alt="ALBINOMAS in a Santa hat and scarf with a toothpick" width="800" height="800" loading="lazy"><p>Take the christmas pill.<small>the bio says it all</small></p></figure>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <h2>take the<br><em>christmas pill.</em></h2>
+      <button class="pill" type="button" data-ca aria-label="Copy the contract address">
+        <span class="shine"></span><span class="l">CA</span>
+        <span class="r"><small>TAP TO TAKE IT</small><b>FgQTDm1BcDRcbF2CCRyoKeuXbFas9qnkhTFmCEFjpump</b></span>
+      </button>
+      <div class="links">
+        <a class="btn red" href="https://pump.fun/coin/FgQTDm1BcDRcbF2CCRyoKeuXbFas9qnkhTFmCEFjpump" target="_blank" rel="noopener">Buy on pump.fun</a>
+        <a class="btn" href="https://dexscreener.com/solana/FgQTDm1BcDRcbF2CCRyoKeuXbFas9qnkhTFmCEFjpump" target="_blank" rel="noopener">DexScreener</a>
+        <a class="btn" href="https://x.com/albinomaspf" target="_blank" rel="noopener">X / Twitter</a>
+      </div>
+      <img class="albino" src="assets/albino.webp" alt="" width="681" height="791" loading="lazy">
+      <p class="fine">ALBINOMAS is a memecoin with no intrinsic value and no expectation of financial return. It's for fun. Not financial advice. Only spend what you can lose.</p>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CA = 'FgQTDm1BcDRcbF2CCRyoKeuXbFas9qnkhTFmCEFjpump';
+const $ = (s) => document.querySelector(s);
+
+// fit the wordmark to its column
+function fit() { const w = $('#word'), s = w.firstElementChild; w.style.fontSize = '200px'; const k = w.clientWidth / s.getBoundingClientRect().width; w.style.fontSize = Math.min(260, 200 * k * .995) + 'px'; }
+document.fonts.ready.then(fit); addEventListener('resize', fit); fit();
+
+// barcode from the CA
+(() => {
+  const svg = $('#bars'); let x = 0, out = '';
+  for (const ch of CA) { const c = ch.charCodeAt(0); for (let b = 0; b < 3; b++) { const w = 1 + ((c >> b) & 3); if ((c + b) % 2 === 0) out += `<rect x="${x}" y="0" width="${w}" height="56"/>`; x += w + 1; } }
+  svg.setAttribute('viewBox', `0 0 ${x} 56`); svg.innerHTML = out;
+})();
+
+// snow; taking the pill turns it into a blizzard
+const cv = $('#snow'), cx = cv.getContext('2d'); let W, H, flakes = [], storm = 0;
+function size() { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+size(); addEventListener('resize', size);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function flake(top) { return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r: 1 + Math.random() * 2.6, v: 30 + Math.random() * 50, d: Math.random() * 6.28 }; }
+for (let i = 0; i < Math.min(120, W / 10); i++) flakes.push(flake());
+let last = performance.now();
+function tick(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t; cx.clearRect(0, 0, W, H);
+  storm = Math.max(0, storm - dt * .35);
+  const want = Math.min(120, W / 10) * (1 + storm * 5);
+  while (flakes.length < want) flakes.push(flake(true));
+  cx.fillStyle = '#fff'; cx.strokeStyle = 'rgba(22,18,16,.55)'; cx.lineWidth = 1;
+  flakes = flakes.filter((f) => {
+    f.d += dt; f.y += f.v * dt * (1 + storm * 2.5); f.x += Math.sin(f.d) * 14 * dt + storm * 120 * dt;
+    if (f.x > W + 10) f.x = -10;
+    cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.29); cx.fill(); cx.stroke();
+    return f.y < H + 10 || flakes.length <= want;
+  }).map((f) => (f.y > H + 10 ? flake(true) : f));
+  requestAnimationFrame(tick);
+}
+if (!reduce) requestAnimationFrame(tick);
+
+// take the pill = copy the CA
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2400); }
+async function copy() { try { await navigator.clipboard.writeText(CA); } catch (e) { const a = document.createElement('textarea'); a.value = CA; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } }
+document.querySelectorAll('[data-ca]').forEach((b) => b.addEventListener('click', async () => {
+  await copy(); storm = 1; toast('Pill taken. CA copied.');
+  b.classList.add('done'); const s = b.querySelector('small'); if (s) { s.textContent = 'COPIED · WHITE CHRISTMAS'; setTimeout(() => { s.textContent = 'TAP TO TAKE IT'; b.classList.remove('done'); }, 2600); }
+}));
+
+// live numbers from DexScreener
+const usd = (n) => n >= 1e6 ? '$' + (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? '$' + (n / 1e3).toFixed(1) + 'K' : '$' + Math.round(n);
+async function live() {
+  try {
+    const r = await fetch('https://api.dexscreener.com/tokens/v1/solana/' + CA); const ps = await r.json(); if (!ps.length) return;
+    const p = ps.sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0) || (b.volume?.h24 || 0) - (a.volume?.h24 || 0))[0];
+    const mc = p.marketCap || p.fdv; const ch = p.priceChange?.h24;
+    if (mc) { $('#mcNav').innerHTML = '<i></i>MC ' + usd(mc); $('#sMc').textContent = usd(mc); }
+    if (p.volume?.h24 != null) $('#sVol').textContent = usd(p.volume.h24);
+    if (ch != null) { const e = $('#sCh'); e.textContent = (ch > 0 ? '+' : '') + ch.toFixed(1) + '%'; e.className = ch >= 0 ? 'up' : 'down'; }
+  } catch (e) {}
+}
+live(); setInterval(live, 30000);
+</script>
+</body>
+</html>
